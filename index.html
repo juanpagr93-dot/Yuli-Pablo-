@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100e18">
+<meta name="application-name" content="Yuli &amp; Pablo">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Yuli &amp; Pablo</title>
+<style>
+:root{color-scheme:dark;--bg:#100e18;--glass:rgba(255,255,255,.075);--line:rgba(255,255,255,.13);--muted:#aaa5b8;--accent:#ff5c91}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100svh;padding:26px 18px calc(24px + env(safe-area-inset-bottom));display:grid;place-items:center;font-family:ui-rounded,"SF Pro Display",system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 0%,#38203b 0%,transparent 48%),radial-gradient(ellipse at 100% 90%,#182b42 0%,transparent 45%),#100e18}
+.wrap{width:min(100%,440px);text-align:center}
+header{margin:4px 0 22px}
+h1{margin:0;font-size:clamp(2rem,9vw,2.8rem);font-weight:600;letter-spacing:.045em}
+h1 span{color:var(--accent);font-weight:300}
+.kicker{margin:8px 0 0;color:#bdb6c9;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase}
+.panel{background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:22px 18px;box-shadow:0 18px 55px #0005,inset 0 1px #ffffff12;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.eyebrow{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.timer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.unit{padding:12px 7px;border-radius:17px;background:#ffffff08;border:1px solid #ffffff0b}
+.value{display:block;font-size:clamp(1.65rem,8vw,2.25rem);font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.label{display:block;margin-top:6px;color:var(--muted);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+.heart-area{position:relative;margin:22px auto 18px;width:170px;height:160px;display:grid;place-items:center;overflow:visible}
+#heartButton{border:0;background:transparent;padding:12px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 10px 22px color-mix(in srgb,var(--accent),transparent 55%))}
+#heart{width:112px;height:112px;fill:var(--accent);transition:fill .35s ease}
+#heartButton:active{transform:scale(.94)}
+#heartButton.beat #heart{animation:beat .55s ease}
+@keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.2)}48%{transform:scale(.94)}70%{transform:scale(1.1)}}
+.particle{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:var(--accent);pointer-events:none;animation:burst .8s ease-out forwards;box-shadow:0 0 12px currentColor}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+.hint{font-size:.75rem;color:var(--muted);margin:0 0 4px}
+.quote{margin-top:18px;text-align:left}
+.quote blockquote{margin:0;font-family:Georgia,serif;font-size:1.12rem;line-height:1.55;color:#f3edf5}
+.reference{display:block;margin-top:12px;color:var(--accent);font-size:.75rem;letter-spacing:.08em}
+.footer{display:flex;justify-content:center;margin-top:15px}
+.guide-toggle{background:transparent;border:1px solid #ffffff24;color:#c7c0ce;border-radius:99px;padding:9px 14px;font-size:.72rem;letter-spacing:.04em}
+.guide{display:none;margin-top:12px;text-align:left;color:#c9c3d0;font-size:.78rem;line-height:1.55}
+.guide.open{display:block}.guide ol{padding-left:20px;margin:8px 0 0}
+.small{font-size:.68rem;color:#817b8e;margin-top:16px}
+@media(min-height:850px){.wrap{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <h1>Yuli <span>&amp;</span> Pablo</h1>
+  <p class="kicker">Una historia que sigue floreciendo</p>
+</header>
+
+<section class="panel" aria-label="Tiempo juntos">
+  <p class="eyebrow">Cada segundo cuenta</p>
+  <div class="timer" aria-live="off">
+    <div class="unit"><span class="value" id="months">—</span><span class="label">Meses</span></div>
+    <div class="unit"><span class="value" id="days">—</span><span class="label">Días</span></div>
+    <div class="unit"><span class="value" id="hours">—</span><span class="label">Horas</span></div>
+    <div class="unit"><span class="value" id="minutes">—</span><span class="label">Minutos</span></div>
+    <div class="unit" style="grid-column:1/-1"><span class="value" id="seconds">—</span><span class="label">Segundos</span></div>
+  </div>
+</section>
+
+<div class="heart-area" id="heartArea">
+  <button id="heartButton" type="button" aria-label="Cambiar el color del corazón">
+    <svg id="heart" viewBox="0 0 100 100" role="img" aria-label="Corazón">
+      <path d="M50 88 13.5 52.7C-8 31.5 7.5 5 29.5 7.5 40 8.7 47 15.3 50 22c3-6.7 10-13.3 20.5-14.5C92.5 5 108 31.5 86.5 52.7Z"/>
+    </svg>
+  </button>
+</div>
+<p class="hint">Toca el corazón y elige un nuevo color para este momento.</p>
+
+<section class="panel quote" aria-label="Cita bíblica del día">
+  <p class="eyebrow">Una palabra para nosotros · Hoy</p>
+  <blockquote id="verse"></blockquote>
+  <span class="reference" id="reference"></span>
+</section>
+
+<div class="footer">
+  <button class="guide-toggle" id="guideToggle" type="button" aria-expanded="false">Cómo añadir a inicio</button>
+</div>
+<section class="panel guide" id="guide" aria-label="Guía para añadir a la pantalla de inicio">
+  <strong>Guía rápida</strong>
+  <ol>
+    <li><b>Android / Chrome:</b> abre este archivo en Chrome, toca ⋮ y elige «Añadir a pantalla de inicio» o «Instalar aplicación» si aparece.</li>
+    <li><b>iPhone / Safari:</b> abre el archivo desde Safari, toca Compartir y selecciona «Añadir a pantalla de inicio».</li>
+    <li>Confirma el nombre y toca «Añadir».</li>
+  </ol>
+  <p>Si el navegador no permite anclar un archivo local, súbelo a un sitio HTTPS y vuelve a abrirlo desde ahí.</p>
+</section>
+<p class="small">Desde el 28 · 05 · 2026</p>
+</main>
+<script>
+(() => {
+  "use strict";
+  const start = new Date(2026, 4, 28, 0, 0, 0, 0); // Hora local del dispositivo
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, "0");
+
+  function addCalendarMonths(date, count) {
+    return new Date(date.getFullYear(), date.getMonth() + count, 28, 0, 0, 0, 0);
+  }
+  function updateCounter() {
+    const now = new Date();
+    if (now < start) {
+      ["months","days","hours","minutes","seconds"].forEach(id => $(id).textContent = "0");
+      return;
+    }
+    let wholeMonths = (now.getFullYear() - start.getFullYear()) * 12
+                    + (now.getMonth() - start.getMonth());
+    let anniversary = addCalendarMonths(start, wholeMonths);
+    if (anniversary > now) {
+      wholeMonths--;
+      anniversary = addCalendarMonths(start, wholeMonths);
+    }
+    let remainder = Math.max(0, now.getTime() - anniversary.getTime());
+    const dayMs = 86400000, hourMs = 3600000, minuteMs = 60000;
+    const days = Math.floor(remainder / dayMs); remainder %= dayMs;
+    const hours = Math.floor(remainder / hourMs); remainder %= hourMs;
+    const minutes = Math.floor(remainder / minuteMs);
+    const seconds = Math.floor((now.getTime() - anniversary.getTime()) / 1000) % 60;
+    $("months").textContent = wholeMonths;
+    $("days").textContent = days;
+    $("hours").textContent = pad(hours);
+    $("minutes").textContent = pad(minutes);
+    $("seconds").textContent = pad(seconds);
+  }
+
+  const verses = [
+    ["El amor es sufrido, es benigno; el amor no tiene envidia, el amor no es jactancioso, no se envanece.","1 Corintios 13:4"],
+    ["El amor nunca deja de ser.","1 Corintios 13:8"],
+    ["Y ahora permanecen la fe, la esperanza y el amor, estos tres; pero el mayor de ellos es el amor.","1 Corintios 13:13"],
+    ["Las muchas aguas no podrán apagar el amor, ni lo ahogarán los ríos.","Cantares 8:7"],
+    ["Yo soy de mi amado, y mi amado es mío.","Cantares 6:3"],
+    ["Ponme como un sello sobre tu corazón, como una marca sobre tu brazo; porque fuerte es como la muerte el amor.","Cantares 8:6"],
+    ["Someteos unos a otros en el temor de Dios.","Efesios 5:21"],
+    ["Maridos, amad a vuestras mujeres, así como Cristo amó a la iglesia, y se entregó a sí mismo por ella.","Efesios 5:25"],
+    ["Y sobre todas estas cosas vestíos de amor, que es el vínculo perfecto.","Colosenses 3:14"],
+    ["Antes sed benignos unos con otros, misericordiosos, perdonándoos unos a otros.","Efesios 4:32"],
+    ["La blanda respuesta quita la ira; mas la palabra áspera hace subir el furor.","Proverbios 15:1"],
+    ["Mejores son dos que uno; porque tienen mejor paga de su trabajo.","Eclesiastés 4:9"],
+    ["Cordón de tres dobleces no se rompe pronto.","Eclesiastés 4:12"],
+    ["Engañosa es la gracia, y vana la hermosura; la mujer que teme a Jehová, ésa será alabada.","Proverbios 31:30"],
+    ["El odio despierta rencillas; pero el amor cubrirá todas las faltas.","Proverbios 10:12"],
+    ["Y ante todo, tened entre vosotros ferviente amor; porque el amor cubrirá multitud de pecados.","1 Pedro 4:8"],
+    ["Amados, amémonos unos a otros; porque el amor es de Dios.","1 Juan 4:7"],
+    ["En el amor no hay temor, sino que el perfecto amor echa fuera el temor.","1 Juan 4:18"]
+  ];
+  function dayOfYear(date) {
+    const first = new Date(date.getFullYear(), 0, 1);
+    return Math.floor((new Date(date.getFullYear(), date.getMonth(), date.getDate()) - first) / 86400000) + 1;
+  }
+  function showDailyVerse() {
+    const today = new Date();
+    const verse = verses[dayOfYear(today) % verses.length];
+    $("verse").textContent = "“" + verse[0] + "”";
+    $("reference").textContent = verse[1];
+  }
+
+  const palette = ["#ff5c91","#ff477e","#c77dff","#9d8cff","#ff8a65","#ffca6b","#5eead4","#72a7ff","#f472b6"];
+  let colorIndex = 0;
+  try {
+    const saved = localStorage.getItem("yuliPabloHeartColor");
+    const found = palette.indexOf(saved);
+    if (found >= 0) colorIndex = found;
+  } catch (_) {}
+  function applyColor() {
+    document.documentElement.style.setProperty("--accent", palette[colorIndex]);
+  }
+  applyColor();
+
+  $("heartButton").addEventListener("click", () => {
+    colorIndex = (colorIndex + 1) % palette.length;
+    applyColor();
+    try { localStorage.setItem("yuliPabloHeartColor", palette[colorIndex]); } catch (_) {}
+    const button = $("heartButton");
+    button.classList.remove("beat");
+    void button.offsetWidth;
+    button.classList.add("beat");
+    const area = $("heartArea");
+    for (let i = 0; i < 13; i++) {
+      const particle = document.createElement("i");
+      particle.className = "particle";
+      const angle = Math.PI * 2 * i / 13;
+      const distance = 48 + Math.random() * 42;
+      particle.style.setProperty("--x", Math.cos(angle) * distance + "px");
+      particle.style.setProperty("--y", Math.sin(angle) * distance + "px");
+      area.appendChild(particle);
+      particle.addEventListener("animationend", () => particle.remove(), {once:true});
+    }
+  });
+  $("heartButton").addEventListener("animationend", () => $("heartButton").classList.remove("beat"));
+  $("guideToggle").addEventListener("click", () => {
+    const open = $("guide").classList.toggle("open");
+    $("guideToggle").setAttribute("aria-expanded", String(open));
+    $("guideToggle").textContent = open ? "Ocultar guía" : "Cómo añadir a inicio";
+  });
+
+  updateCounter();
+  showDailyVerse();
+  setInterval(updateCounter, 1000);
+  // Actualiza la cita al cambiar el día aunque la página permanezca abierta.
+  setInterval(showDailyVerse, 60000);
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+  }
+})();
+</script>
+</body>
+</html>

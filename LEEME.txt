@@ -1,0 +1,12 @@
+YULI & PABLO — ARCHIVOS PARA GITHUB PAGES
+
+Extrae este ZIP y sube TODOS los archivos que contiene directamente a la raíz del repositorio de GitHub.
+No subas el ZIP: sube index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png y LEEME.txt.
+
+Después:
+1. En GitHub abre Settings > Pages.
+2. En Build and deployment selecciona Deploy from a branch.
+3. Elige la rama principal que aparece en tu repositorio (en tu captura se llama «principal»).
+4. Selecciona /(root) y guarda.
+5. Espera a que GitHub publique la página.
+6. Abre la dirección HTTPS publicada en Chrome y elige Instalar aplicación o Añadir a pantalla de inicio.
